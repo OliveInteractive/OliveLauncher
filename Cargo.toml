@@ -1,0 +1,18 @@
+[package]
+name = "olivelauncher"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+directories = "6.0.0"
+fern = "0.7.1"
+humantime = "2.4.0"
+iced = "0.14.0"
+iced_m3 = { git = "https://github.com/tpaau/iced_m3.git", version = "0.1.0" }
+image = "0.25.10"
+lighty-launcher = { version = "26.11.0", features = ["fabric"] }
+log = "0.4.35"
+material-colors = { version = "0.5.0", features = ["quantize", "libm"], default-features = false }
+thiserror = "2.0.21"
+url = "2.5.8"
+wallpaper = "3.2.0"
