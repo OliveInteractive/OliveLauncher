@@ -30,7 +30,7 @@ use crate::{PROJECT_DIRS, SETTINGS_SVG};
 
 const SERVICE: &str = "olivelauncher";
 const ACCOUNT: &str = "microsoft_refresh_token";
-const AZURE_CLIENT_ID: &str = "fixme"; /* mojang rejected our project client ID application, so microsoft auth does not work right now :3c */
+const AZURE_CLIENT_ID: &str = "fixme"; /* mojang rejected our client ID application, so microsoft auth does not work right now :3c */
 
 #[derive(Clone)]
 pub struct App {
