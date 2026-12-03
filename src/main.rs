@@ -4,11 +4,27 @@ extern crate log;
 mod app;
 mod error;
 mod utils;
+mod views;
 
 use std::sync::LazyLock;
 
-static PROJECT_DIRS: LazyLock<directories::ProjectDirs> =
-    LazyLock::new(utils::config::get_project_dirs);
+use directories::ProjectDirs;
+
+use crate::utils::config::get_project_dirs;
+
+pub static PROJECT_DIRS: LazyLock<ProjectDirs> = LazyLock::new(get_project_dirs);
+
+/* SVGs */
+pub static PERSON_SVG: &'static [u8] = include_bytes!("../assets/icons/person.svg");
+pub static ADD_SVG: &'static [u8] = include_bytes!("../assets/icons/add.svg");
+pub static ARROW_BACK_SVG: &'static [u8] = include_bytes!("../assets/icons/arrow_back.svg");
+pub static ARROW_FORWARD_SVG: &'static [u8] = include_bytes!("../assets/icons/arrow_forward.svg");
+pub static COPY_TO_CLIPBOARD_SVG: &'static [u8] =
+    include_bytes!("../assets/icons/copy_to_clipboard.svg");
+pub static DELETE_SVG: &'static [u8] = include_bytes!("../assets/icons/delete.svg");
+pub static MICROSOFT_SVG: &'static [u8] = include_bytes!("../assets/icons/microsoft.svg");
+pub static OFFLINE_SVG: &'static [u8] = include_bytes!("../assets/icons/offline.svg");
+pub static SETTINGS_SVG: &'static [u8] = include_bytes!("../assets/icons/settings.svg");
 
 fn setup_logger() {
     let log_file = match fern::log_file(PROJECT_DIRS.data_dir().join("latest.log")) {
@@ -57,9 +73,15 @@ fn setup_logger() {
 fn main() -> iced::Result {
     let dirs = vec![PROJECT_DIRS.data_dir(), PROJECT_DIRS.config_dir()];
     for dir in dirs {
-        std::fs::create_dir_all(dir)
-            .expect(format!("failed to create directory: {}", dir.display()).as_str())
+        match std::fs::create_dir_all(dir) {
+            Ok(_) => {}
+            Err(err) => {
+                error!("failed to create directory at {}: {err}", dir.display())
+            }
+        };
     }
     setup_logger();
-    iced::application(app::App::default, app::App::update, app::App::view).run()
+    iced::application(app::App::default, app::App::update, app::App::view)
+        .subscription(app::App::subscription)
+        .run()
 }

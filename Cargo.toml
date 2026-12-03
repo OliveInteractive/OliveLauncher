@@ -3,16 +3,34 @@ name = "olivelauncher"
 version = "0.1.0"
 edition = "2024"
 
+[package.metadata.appimage]
+icon = "assets/icons/app_icon.png"
+auto_link = true
+
 [dependencies]
+arboard = { version = "3.7.0", features = ["wayland-data-control", "wl-clipboard-rs"] }
+base64 = "0.23.1"
 directories = "6.0.0"
 fern = "0.7.1"
+hex = "0.4.3"
 humantime = "2.4.0"
-iced = "0.14.0"
-iced_m3 = { git = "https://github.com/tpaau/iced_m3.git", version = "0.1.0" }
+iced = { version = "0.14.0", features = ["advanced", "sipper", "tokio"] }
+iced_m3 = { git = "https://github.com/ColdMaterial/iced_md3.git" }
+iced_mc_skin = { path = "deps/iced_blocks/crates/iced_mc_skin/", version = "0.1.0" }
 image = "0.25.10"
-lighty-launcher = { version = "26.11.0", features = ["fabric"] }
+itertools = "0.15.0"
+keyring = { version = "4.2.0", features = ["apple-native-keyring-store", "dbus-secret-service-keyring-store", "windows-native-keyring-store"] }
+lighty-launcher = { version = "26.11.0", features = ["events", "fabric", "keyring", "modrinth"] }
 log = "0.4.35"
-material-colors = { version = "0.5.0", features = ["quantize", "libm"], default-features = false }
+material-colors = { version = "0.5.0", default-features = false, features = ["libm", "quantize"] }
+open = "5.4.5"
+reqwest = { version = "0.13.5", features = ["blocking"] }
+secrecy = "0.10.3"
+serde = "1.0.229"
+serde_json = "1.0.154"
+sha2 = "0.11.1"
 thiserror = "2.0.21"
-url = "2.5.8"
+tokio = "1.54.1"
+toml = { version = "1.2.2" }
+url = { version = "2.5.8", features = ["serde"] }
 wallpaper = "3.2.0"

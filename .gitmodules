@@ -1,0 +1,3 @@
+[submodule "deps/iced_blocks"]
+	path = deps/iced_blocks
+	url = https://github.com/n1ght-hunter/iced_blocks
