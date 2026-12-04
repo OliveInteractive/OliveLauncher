@@ -1,5 +1,5 @@
 # OliveLauncher
-## The launcher for OliveClient - open-source, written in rust and without AI
+## The launcher for OliveClient - open-source, written in rust, without AI
 
 > [!NOTE]
 > This is still a WIP and contains messy code. Do not expect every feature to work.
